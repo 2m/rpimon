@@ -10,7 +10,7 @@ libraryDependencies ++= Seq(
   "net.sigusr"             %% "fs2-mqtt"          % "1.0.1",
   "is.cir"                 %% "ciris"             % "3.15.2",
   "org.legogroup"          %% "woof-core"         % "0.9.0",
-  "org.scalameta"          %% "munit"             % "1.3.6" % Test,
+  "org.scalameta"          %% "munit"             % "1.3.7" % Test,
   "org.typelevel"          %% "munit-cats-effect" % "2.2.1" % Test,
   "com.softwaremill.diffx" %% "diffx-munit"       % "0.9.0" % Test,
   compilerPlugin("com.github.ghik" % "zerowaste" % "1.1.0" cross CrossVersion.full)
