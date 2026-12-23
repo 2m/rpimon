@@ -53,11 +53,15 @@ Home Assistant discovery messages are published together with sensor messages. S
 
     ```
     connection openmower-to-homeassistant
-    address openmower.local:1883
+    # IP of your mower, not openmower.local
+    address 10.2.3.5:1883
     bridge_protocol_version mqttv50
     topic # in 0 rpimon/ rpimon/
     topic # in 0 homeassistant/ homeassistant/
     ```
+
+    > [!WARNING]
+    > Use the IP address of the mower (with a DHCP reservation in your router), not `openmower.local`. When the mower is powered off, e.g. for the winter, each failed `.local` lookup can block the whole Mosquitto broker for several seconds and delay every other MQTT device in your home.
 
 1. This will forward all monitoring and discovery messages from OpenMower to Home Assistant. Restart the MQTT add-on and you will see a new device under MQTT integration.
 
