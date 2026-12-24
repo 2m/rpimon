@@ -129,7 +129,7 @@ class FileStats[F[_]: FileSystem: Concurrent] extends Stats[F]:
             .pipe(WifiSignal.apply)
             .pure[F]
         catch
-          case NonFatal(ex) =>
+          case NonFatal(_) =>
             summon[MonadError[F, Throwable]].raiseError(
               Error(s"""|Unable to parse WiFi signal strength from /proc/net/wireless with contents:
                         |${lines.mkString("\n")}
