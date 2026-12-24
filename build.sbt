@@ -27,7 +27,7 @@ buildInfoKeys := Seq[BuildInfoKey](
 )
 buildInfoPackage := "rpimon"
 
-assembly / assemblyOutputPath := target.value / "rpimon.jar"
+assembly / assemblyOutputPath := baseDirectory.value / "target" / "rpimon.jar"
 
 enablePlugins(AutomateHeaderPlugin)
 organization := "rpimon"
