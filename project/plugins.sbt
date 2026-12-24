@@ -1,5 +1,5 @@
 addSbtPlugin("com.eed3si9n"                % "sbt-buildinfo" % "0.14.0")
-addSbtPlugin("org.typelevel"               % "sbt-tpolecat"  % "0.5.4")
+addSbtPlugin("org.typelevel"               % "sbt-tpolecat"  % "0.5.7")
 addSbtPlugin("com.eed3si9n"                % "sbt-assembly"  % "2.5.0")
 addSbtPlugin("com.github.sbt"              % "sbt-dynver"    % "5.2.0")
 addSbtPlugin("com.indoorvivants.snapshots" % "sbt-snapshots" % "0.0.13")

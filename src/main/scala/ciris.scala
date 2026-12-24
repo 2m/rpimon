@@ -25,7 +25,7 @@ import neotype.Newtype
 
 given [A, B](using newType: Newtype.WithType[A, B], decoder: ConfigDecoder[String, A]): ConfigDecoder[String, B] =
   decoder.mapEither:
-    case (key, value) => newType.make(value).left.map(err => ConfigError(err))
+    case (_, value) => newType.make(value).left.map(err => ConfigError(err))
 
 given ConfigDecoder[String, Host] =
   ConfigDecoder[String, String].mapOption("hostname")(Host.fromString(_))
