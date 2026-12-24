@@ -1,4 +1,4 @@
-scalaVersion := "3.8.3"
+scalaVersion := "3.8.4"
 scalafmtOnCompile := true
 
 libraryDependencies ++= Seq(
@@ -13,7 +13,7 @@ libraryDependencies ++= Seq(
   "org.scalameta"          %% "munit"             % "1.3.7" % Test,
   "org.typelevel"          %% "munit-cats-effect" % "2.2.1" % Test,
   "com.softwaremill.diffx" %% "diffx-munit"       % "0.9.0" % Test,
-  compilerPlugin("com.github.ghik" % "zerowaste" % "1.1.0" cross CrossVersion.full)
+  compilerPlugin("com.github.ghik" % "zerowaste" % "1.1.0" `cross` CrossVersion.full)
 )
 
 Compile / run / fork := true
@@ -23,18 +23,18 @@ buildInfoKeys := Seq[BuildInfoKey](
   version,
   organizationName,
   BuildInfoKey.map(homepage) { case (k, v) => k -> v.fold("")(_.toString) },
-  Test / resourceDirectory
+  BuildInfoKey(Test / resourceDirectory)
 )
 buildInfoPackage := "rpimon"
 
-assembly / assemblyOutputPath := target.value / "rpimon.jar"
+assembly / assemblyOutputPath := baseDirectory.value / "target" / "rpimon.jar"
 
 enablePlugins(AutomateHeaderPlugin)
 organization := "rpimon"
 organizationName := "github.com/2m/rpimon/contributors"
 startYear := Some(2024)
-licenses += ("Apache-2.0", url("http://www.apache.org/licenses/LICENSE-2.0"))
-homepage := Some(url("https://github.com/2m/rpimon"))
+licenses += ("Apache-2.0", uri("http://www.apache.org/licenses/LICENSE-2.0"))
+homepage := Some(uri("https://github.com/2m/rpimon"))
 
 enablePlugins(SnapshotsPlugin)
 snapshotsPackageName := buildInfoPackage.value
