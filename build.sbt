@@ -1,4 +1,4 @@
-scalaVersion := "3.8.4"
+scalaVersion := "3.10.1"
 scalafmtOnCompile := true
 
 libraryDependencies ++= Seq(
