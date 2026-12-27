@@ -1,4 +1,4 @@
-scalaVersion := "3.8.4"
+scalaVersion := "3.10.1"
 scalafmtOnCompile := true
 
 libraryDependencies ++= Seq(
@@ -12,8 +12,7 @@ libraryDependencies ++= Seq(
   "org.legogroup"          %% "woof-core"         % "0.9.0",
   "org.scalameta"          %% "munit"             % "1.3.7" % Test,
   "org.typelevel"          %% "munit-cats-effect" % "2.2.1" % Test,
-  "com.softwaremill.diffx" %% "diffx-munit"       % "0.9.0" % Test,
-  compilerPlugin("com.github.ghik" % "zerowaste" % "1.1.0" `cross` CrossVersion.full)
+  "com.softwaremill.diffx" %% "diffx-munit"       % "0.9.0" % Test
 )
 
 Compile / run / fork := true
